@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { planetsData, PlanetData, SUN_DATA, QUIZ_QUESTIONS, ASTEROID_BELT, KUIPER_BELT } from './data/planetData';
+import { tr, getLang, setLang } from './i18n';
 import { auToRadius, orbitPosition, toScene } from './orbit';
 
 type TabType = 'info' | 'compare' | 'data' | 'kepler' | 'quiz';
@@ -64,6 +65,7 @@ export default function App() {
   const [showAsteroidBelt, setShowAsteroidBelt] = useState(true);
   const [showKuiperBelt, setShowKuiperBelt] = useState(true);
   const [zoom, setZoom] = useState(1);
+  const [uiLang, setUiLang] = useState(getLang);
   const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
   const [tilt, setTilt] = useState(0.3); // vertical tilt (0 = top-down, PI/2 = side view)
   const [viewRotation, setViewRotation] = useState(0); // horizontal rotation
@@ -196,7 +198,7 @@ export default function App() {
       ctx.fillStyle = 'rgba(0, 255, 100, 0.5)';
       ctx.font = '10px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('Zona de Habitabilidad', labelProj.x, labelProj.y);
+      ctx.fillText(tr('Zona de Habitabilidad'), labelProj.x, labelProj.y);
     }
 
     // Collect all drawable items for depth sorting
@@ -269,11 +271,11 @@ export default function App() {
         draw: () => {
           if (showAsteroidRef.current) {
             drawBelt(asteroidParticles, '205, 185, 150', 1, front);
-            if (front) drawBeltLabel('Cinturón de Asteroides', 2.7, Math.PI * 0.25, 'rgba(225, 205, 170, 0.9)');
+            if (front) drawBeltLabel(tr('Cinturón de Asteroides'), 2.7, Math.PI * 0.25, 'rgba(225, 205, 170, 0.9)');
           }
           if (showKuiperRef.current) {
             drawBelt(kuiperParticles, '120, 155, 215', 0.9, front);
-            if (front) drawBeltLabel('Cinturón de Kuiper', 40, Math.PI * 1.75, 'rgba(140, 170, 220, 0.7)');
+            if (front) drawBeltLabel(tr('Cinturón de Kuiper'), 40, Math.PI * 1.75, 'rgba(140, 170, 220, 0.7)');
           }
         },
       });
@@ -322,7 +324,7 @@ export default function App() {
           ctx.fillStyle = 'rgba(255, 220, 100, 0.7)';
           ctx.font = 'bold 11px "Segoe UI", Arial, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('Sol', sunProj.x, sunProj.y - sunRadius - 8);
+          ctx.fillText(tr('Sol'), sunProj.x, sunProj.y - sunRadius - 8);
         }
       },
     });
@@ -454,7 +456,7 @@ export default function App() {
             ctx.fillStyle = labelColor;
             ctx.font = `${isHovered || isSelected ? 'bold ' : ''}${isDwarf ? '9' : '11'}px "Segoe UI", Arial, sans-serif`;
             ctx.textAlign = 'center';
-            const labelText = isDwarf ? `✦ ${planet.nameEs}` : planet.nameEs;
+            const labelText = isDwarf ? `✦ ${tr(planet.nameEs)}` : tr(planet.nameEs);
             ctx.fillText(labelText, proj.x, proj.y - r - 6 * z);
           }
         },
@@ -469,11 +471,11 @@ export default function App() {
     ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
     ctx.font = '10px monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('Distancias en escala logarítmica · Tamaños no a escala', width / 2, 14);
+    ctx.fillText(tr('Distancias en escala logarítmica · Tamaños no a escala'), width / 2, 14);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
     ctx.font = '10px monospace';
     ctx.textAlign = 'left';
-    ctx.fillText(`Zoom: ${(z * 100).toFixed(0)}%  |  Inclinación: ${(t * 180 / Math.PI).toFixed(0)}°  |  Rotación: ${(rot * 180 / Math.PI).toFixed(0)}°`, 10, height - 10);
+    ctx.fillText(`Zoom: ${(z * 100).toFixed(0)}%  |  ${tr('Inclinación')}: ${(t * 180 / Math.PI).toFixed(0)}°  |  ${tr('Rotación')}: ${(rot * 180 / Math.PI).toFixed(0)}°`, 10, height - 10);
 
   }, [asteroidParticles, kuiperParticles]);
 
@@ -621,19 +623,29 @@ export default function App() {
           <span className="text-2xl">🪐</span>
           <div>
             <h1 className="text-lg md:text-xl font-bold text-white tracking-wide">
-              Sistema Solar Interactivo
+              {tr('Sistema Solar Interactivo')}
             </h1>
             <p className="text-indigo-400 text-[10px] md:text-xs">
-              Herramienta educativa de astronomía • 8 planetas + 5 planetas enanos • Tecnósfera al servicio de la Biósfera.
+              {tr('Herramienta educativa de astronomía • 8 planetas + 5 planetas enanos')} • {tr('Tecnósfera al servicio de la Biósfera.')}
             </p>
           </div>
         </div>
         <div className="hidden md:flex items-center gap-4 text-xs text-indigo-300">
           <span className="flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            {isPlaying ? 'Simulando' : 'Pausado'}
+            {tr(isPlaying ? 'Simulando' : 'Pausado')}
           </span>
-          <span>Tiempo: {yearsElapsed} años</span>
+          <span>{tr('Tiempo')}: {yearsElapsed} {tr('años')}</span>
+        </div>
+        <div className="flex gap-1">
+          {(['es', 'en', 'fr'] as const).map((l) => (
+            <button
+              key={l}
+              onClick={() => { setLang(l); setUiLang(l); }}
+              aria-pressed={uiLang === l}
+              className={`px-2 py-0.5 rounded text-[11px] uppercase ${uiLang === l ? 'bg-indigo-600 text-white' : 'text-indigo-300 hover:text-white'}`}
+            >{l}</button>
+          ))}
         </div>
       </header>
 
@@ -673,7 +685,7 @@ export default function App() {
           {/* Tilt/Rotate slider */}
           <div className="absolute bottom-14 left-3 bg-indigo-950/80 backdrop-blur-sm border border-indigo-700/30 rounded-lg p-2 space-y-2 w-36">
             <div>
-              <label className="text-[9px] text-indigo-400 block mb-0.5">Inclinación: {(tilt * 180 / Math.PI).toFixed(0)}°</label>
+              <label className="text-[9px] text-indigo-400 block mb-0.5">{tr('Inclinación')}: {(tilt * 180 / Math.PI).toFixed(0)}°</label>
               <input
                 type="range"
                 min={-Math.PI / 2}
@@ -685,7 +697,7 @@ export default function App() {
               />
             </div>
             <div>
-              <label className="text-[9px] text-indigo-400 block mb-0.5">Rotación: {(viewRotation * 180 / Math.PI).toFixed(0)}°</label>
+              <label className="text-[9px] text-indigo-400 block mb-0.5">{tr('Rotación')}: {(viewRotation * 180 / Math.PI).toFixed(0)}°</label>
               <input
                 type="range"
                 min={-Math.PI}
@@ -696,7 +708,7 @@ export default function App() {
                 className="w-full h-1.5 bg-indigo-900 rounded-full appearance-none cursor-pointer accent-indigo-500"
               />
             </div>
-            <p className="text-[8px] text-indigo-500">Arrastra para rotar • Shift+arrastra para mover</p>
+            <p className="text-[8px] text-indigo-500">{tr('Arrastra para rotar • Shift+arrastra para mover')}</p>
           </div>
 
           {/* Toggle buttons */}
@@ -704,19 +716,19 @@ export default function App() {
             <button
               onClick={() => setShowOrbits(!showOrbits)}
               className={`px-2 py-1 rounded text-[10px] font-medium backdrop-blur-sm border ${showOrbits ? 'bg-indigo-600/80 border-indigo-500 text-white' : 'bg-indigo-900/60 border-indigo-700/30 text-indigo-400'}`}
-            >Órbitas</button>
+            >{tr('Órbitas')}</button>
             <button
               onClick={() => setShowLabels(!showLabels)}
               className={`px-2 py-1 rounded text-[10px] font-medium backdrop-blur-sm border ${showLabels ? 'bg-indigo-600/80 border-indigo-500 text-white' : 'bg-indigo-900/60 border-indigo-700/30 text-indigo-400'}`}
-            >Nombres</button>
+            >{tr('Nombres')}</button>
             <button
               onClick={() => setShowDwarfPlanets(!showDwarfPlanets)}
               className={`px-2 py-1 rounded text-[10px] font-medium backdrop-blur-sm border ${showDwarfPlanets ? 'bg-purple-600/80 border-purple-500 text-white' : 'bg-indigo-900/60 border-indigo-700/30 text-indigo-400'}`}
-            >P. Enanos</button>
+            >{tr('P. Enanos')}</button>
             <button
               onClick={() => setShowAsteroidBelt(!showAsteroidBelt)}
               className={`px-2 py-1 rounded text-[10px] font-medium backdrop-blur-sm border ${showAsteroidBelt ? 'bg-amber-700/80 border-amber-600 text-white' : 'bg-indigo-900/60 border-indigo-700/30 text-indigo-400'}`}
-            >Asteroides</button>
+            >{tr('Asteroides')}</button>
             <button
               onClick={() => setShowKuiperBelt(!showKuiperBelt)}
               className={`px-2 py-1 rounded text-[10px] font-medium backdrop-blur-sm border ${showKuiperBelt ? 'bg-cyan-800/80 border-cyan-600 text-white' : 'bg-indigo-900/60 border-indigo-700/30 text-indigo-400'}`}
@@ -724,7 +736,7 @@ export default function App() {
             <button
               onClick={() => setShowHabitableZone(!showHabitableZone)}
               className={`px-2 py-1 rounded text-[10px] font-medium backdrop-blur-sm border ${showHabitableZone ? 'bg-green-600/80 border-green-500 text-white' : 'bg-indigo-900/60 border-indigo-700/30 text-indigo-400'}`}
-            >Z. Habitable</button>
+            >{tr('Z. Habitable')}</button>
           </div>
 
           {/* Planet legend */}
@@ -742,7 +754,7 @@ export default function App() {
                 }`}
               >
                 <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: p.color }} />
-                {p.type === 'dwarf' ? `✦${p.nameEs}` : p.nameEs}
+                {p.type === 'dwarf' ? `✦${tr(p.nameEs)}` : tr(p.nameEs)}
               </button>
             ))}
           </div>
@@ -797,11 +809,11 @@ export default function App() {
             onClick={() => setIsPlaying(!isPlaying)}
             className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-all shadow-lg shadow-indigo-500/20"
           >
-            {isPlaying ? <><PauseIcon /> Pausa</> : <><PlayIcon /> Play</>}
+            {isPlaying ? <><PauseIcon /> {tr('Pausa')}</> : <><PlayIcon /> {tr('Play')}</>}
           </button>
 
           <div className="flex items-center gap-2">
-            <span className="text-indigo-400 text-xs hidden md:inline">Velocidad:</span>
+            <span className="text-indigo-400 text-xs hidden md:inline">{tr('Velocidad')}:</span>
             <div className="flex gap-0.5">
               {speedOptions.map((s) => (
                 <button
@@ -831,18 +843,18 @@ export default function App() {
             }}
             className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-900/50 hover:bg-indigo-800/50 text-indigo-300 hover:text-white text-sm transition-all border border-indigo-700/30"
           >
-            <ResetIcon /> <span className="hidden md:inline">Reiniciar</span>
+            <ResetIcon /> <span className="hidden md:inline">{tr('Reiniciar')}</span>
           </button>
         </div>
       </div>
       <footer className="shrink-0 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-3 py-1.5 text-[11px] text-indigo-300 bg-indigo-950/80 border-t border-indigo-800/40">
         <span>© 2026 Pedro Sordo Martínez</span>
-        <a href="https://github.com/amurlaniakea/solar-system-simulator" target="_blank" rel="noopener" className="underline hover:text-white">Código fuente</a>
+        <a href="https://github.com/amurlaniakea/solar-system-simulator" target="_blank" rel="noopener" className="underline hover:text-white">{tr('Código fuente')}</a>
         <a href="https://github.com/amurlaniakea/solar-system-simulator/blob/main/LICENSE" target="_blank" rel="noopener" className="underline hover:text-white">AGPL-3.0-or-later</a>
         <a href="https://dev.to/magopredator" target="_blank" rel="me noopener" className="font-bold hover:underline">
           <span className="text-green-400">MagoPredator</span> <span className="text-red-500">SPAIN</span>
         </a>
-        <span className="italic">La Paz Es El Camino.</span>
+        <span className="italic">{tr('La Paz Es El Camino.')}</span>
       </footer>
     </div>
   );
@@ -920,7 +932,7 @@ function InfoPanel({ planet, onClose }: { planet: PlanetData | null; onClose: ()
           <div>
             <h2 className="text-xl font-bold text-white">
               {isDwarf && <span className="text-purple-400 text-sm mr-1">✦</span>}
-              {planet.nameEs}
+              {tr(planet.nameEs)}
             </h2>
             <div className="flex items-center gap-2">
               <span className="text-indigo-400 text-xs">{planet.name}</span>
@@ -984,7 +996,7 @@ function InfoPanel({ planet, onClose }: { planet: PlanetData | null; onClose: ()
             />
           </div>
           <p className="text-[10px] text-indigo-500">
-            Tu peso en {planet.nameEs}: {((70 * planet.gravity) / 9.81).toFixed(1)} kg (si pesas 70 kg en la Tierra)
+            Tu peso en {tr(planet.nameEs)}: {((70 * planet.gravity) / 9.81).toFixed(1)} kg (si pesas 70 kg en la Tierra)
           </p>
         </div>
       </Section>
@@ -1019,12 +1031,12 @@ function ComparePanel({ planets, selected, onChange }: { planets: PlanetData[]; 
         >
           <optgroup label="Planetas">
             {planets.filter(p => p.type !== 'dwarf').map((p) => (
-              <option key={p.id} value={p.id}>{p.nameEs}</option>
+              <option key={p.id} value={p.id}>{tr(p.nameEs)}</option>
             ))}
           </optgroup>
           <optgroup label="Planetas Enanos">
             {planets.filter(p => p.type === 'dwarf').map((p) => (
-              <option key={p.id} value={p.id}>✦ {p.nameEs}</option>
+              <option key={p.id} value={p.id}>✦ {tr(p.nameEs)}</option>
             ))}
           </optgroup>
         </select>
@@ -1036,12 +1048,12 @@ function ComparePanel({ planets, selected, onChange }: { planets: PlanetData[]; 
         >
           <optgroup label="Planetas">
             {planets.filter(p => p.type !== 'dwarf').map((p) => (
-              <option key={p.id} value={p.id}>{p.nameEs}</option>
+              <option key={p.id} value={p.id}>{tr(p.nameEs)}</option>
             ))}
           </optgroup>
           <optgroup label="Planetas Enanos">
             {planets.filter(p => p.type === 'dwarf').map((p) => (
-              <option key={p.id} value={p.id}>✦ {p.nameEs}</option>
+              <option key={p.id} value={p.id}>✦ {tr(p.nameEs)}</option>
             ))}
           </optgroup>
         </select>
@@ -1058,7 +1070,7 @@ function ComparePanel({ planets, selected, onChange }: { planets: PlanetData[]; 
               background: `radial-gradient(circle at 30% 30%, ${lightenColor(p1.color, 40)}, ${p1.color})`,
             }}
           />
-          <span className="text-[10px] text-indigo-300">{p1.type === 'dwarf' ? '✦ ' : ''}{p1.nameEs}</span>
+          <span className="text-[10px] text-indigo-300">{p1.type === 'dwarf' ? '✦ ' : ''}{tr(p1.nameEs)}</span>
         </div>
         <span className="text-indigo-500 text-lg">⚡</span>
         <div className="text-center">
@@ -1070,7 +1082,7 @@ function ComparePanel({ planets, selected, onChange }: { planets: PlanetData[]; 
               background: `radial-gradient(circle at 30% 30%, ${lightenColor(p2.color, 40)}, ${p2.color})`,
             }}
           />
-          <span className="text-[10px] text-indigo-300">{p2.type === 'dwarf' ? '✦ ' : ''}{p2.nameEs}</span>
+          <span className="text-[10px] text-indigo-300">{p2.type === 'dwarf' ? '✦ ' : ''}{tr(p2.nameEs)}</span>
         </div>
       </div>
 
@@ -1157,7 +1169,7 @@ function DataPanel({ planets }: { planets: PlanetData[] }) {
           return (
             <div key={planet.id} className="flex items-center gap-2">
               <span className={`text-[10px] w-16 text-right shrink-0 ${isDwarf ? 'text-purple-300' : 'text-indigo-300'}`}>
-                {isDwarf ? '✦ ' : ''}{planet.nameEs}
+                {isDwarf ? '✦ ' : ''}{tr(planet.nameEs)}
               </span>
               <div className="flex-1 h-3.5 bg-indigo-900/30 rounded overflow-hidden relative">
                 <div
@@ -1196,7 +1208,7 @@ function DataPanel({ planets }: { planets: PlanetData[] }) {
             <tbody>
               {filteredPlanets.map((p) => (
                 <tr key={p.id} className={`border-b border-indigo-900/20 hover:bg-indigo-900/20 ${p.type === 'dwarf' ? 'text-purple-300' : ''}`}>
-                  <td className="py-1 pr-2">{p.type === 'dwarf' ? '✦ ' : ''}{p.nameEs}</td>
+                  <td className="py-1 pr-2">{p.type === 'dwarf' ? '✦ ' : ''}{tr(p.nameEs)}</td>
                   <td className="text-right py-1 px-1 text-indigo-300">{(p.diameter / 1000).toFixed(p.diameter < 1000 ? 2 : 1)}k</td>
                   <td className="text-right py-1 px-1 text-indigo-300">{p.semiMajorAxis} UA</td>
                   <td className="text-right py-1 px-1 text-indigo-300">{p.orbitalPeriodDisplay.split(' ')[0]}</td>
@@ -1278,7 +1290,7 @@ function KeplerPanel({ planets }: { planets: PlanetData[] }) {
                 const error = a3 > 0 ? Math.abs((T2 - a3) / a3 * 100) : 0;
                 return (
                   <tr key={p.id} className="border-b border-indigo-900/20">
-                    <td className="py-1 text-indigo-200">{p.nameEs}</td>
+                    <td className="py-1 text-indigo-200">{tr(p.nameEs)}</td>
                     <td className="text-right py-1 text-indigo-300">{p.semiMajorAxis.toFixed(3)}</td>
                     <td className="text-right py-1 text-indigo-300">{T.toFixed(3)}</td>
                     <td className="text-right py-1 text-indigo-300">{a3.toFixed(3)}</td>
@@ -1298,7 +1310,7 @@ function KeplerPanel({ planets }: { planets: PlanetData[] }) {
                 const error = a3 > 0 ? Math.abs((T2 - a3) / a3 * 100) : 0;
                 return (
                   <tr key={p.id} className="border-b border-indigo-900/20 text-purple-300">
-                    <td className="py-1">✦ {p.nameEs}</td>
+                    <td className="py-1">✦ {tr(p.nameEs)}</td>
                     <td className="text-right py-1">{p.semiMajorAxis.toFixed(3)}</td>
                     <td className="text-right py-1">{T.toFixed(2)}</td>
                     <td className="text-right py-1">{a3.toFixed(1)}</td>
@@ -1326,7 +1338,7 @@ function KeplerPanel({ planets }: { planets: PlanetData[] }) {
             return (
               <div key={p.id} className="flex items-center gap-2">
                 <span className={`text-[10px] w-14 ${p.type === 'dwarf' ? 'text-purple-300' : 'text-indigo-300'}`}>
-                  {p.type === 'dwarf' ? '✦' : ''}{p.nameEs}
+                  {p.type === 'dwarf' ? '✦' : ''}{tr(p.nameEs)}
                 </span>
                 <div className="flex-1 h-2 bg-indigo-900/30 rounded overflow-hidden">
                   <div
