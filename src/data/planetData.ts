@@ -508,7 +508,7 @@ export const dwarfPlanets = planetsData.filter(p => p.type === 'dwarf');
 export const ASTEROID_BELT = {
   innerRadius: 195, // between Mars and Ceres
   outerRadius: 245, // between Ceres and Jupiter
-  particleCount: 400,
+  particleCount: 900,
   color: 'rgba(150, 140, 120, 0.3)',
 };
 

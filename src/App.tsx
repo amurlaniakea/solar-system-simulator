@@ -97,8 +97,8 @@ export default function App() {
       particles.push({
         angle: Math.random() * Math.PI * 2,
         radius: ASTEROID_BELT.innerRadius + Math.random() * (ASTEROID_BELT.outerRadius - ASTEROID_BELT.innerRadius),
-        size: Math.random() * 1.5 + 0.3,
-        opacity: Math.random() * 0.4 + 0.1,
+        size: Math.random() * 1.6 + 0.8,
+        opacity: Math.random() * 0.4 + 0.55,
         speed: 0.0001 + Math.random() * 0.0003,
       });
     }
@@ -277,9 +277,9 @@ export default function App() {
             const px = Math.cos(p.angle) * p.radius * z;
             const pz = Math.sin(p.angle) * p.radius * z;
             const proj = project3D(px, 0, pz, centerX, centerY, t, rot);
-            ctx.fillStyle = `rgba(160, 150, 130, ${p.opacity})`;
+            ctx.fillStyle = `rgba(205, 185, 150, ${p.opacity})`;
             ctx.beginPath();
-            ctx.arc(proj.x, proj.y, p.size * z * 0.5, 0, Math.PI * 2);
+            ctx.arc(proj.x, proj.y, Math.max(0.8, p.size * z), 0, Math.PI * 2);
             ctx.fill();
           });
           // Belt label
@@ -290,8 +290,8 @@ export default function App() {
             Math.sin(labelAngle) * labelR,
             centerX, centerY, t, rot
           );
-          ctx.fillStyle = 'rgba(160, 150, 130, 0.4)';
-          ctx.font = '9px monospace';
+          ctx.fillStyle = 'rgba(225, 205, 170, 0.9)';
+          ctx.font = '11px monospace';
           ctx.textAlign = 'center';
           ctx.fillText('Cinturón de Asteroides', lproj.x, lproj.y - 8);
         },
