@@ -5,6 +5,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
+  base: "/solar-system-simulator/",
   plugins: [react(), tailwindcss()],
   server: {
     host: "0.0.0.0",
