@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { planetsData, PlanetData, SUN_DATA, QUIZ_QUESTIONS, ASTEROID_BELT, KUIPER_BELT } from './data/planetData';
-import { tr, getLang, setLang } from './i18n';
+import { tr, getLang, setLang, FUNFACT_FR } from './i18n';
 import { auToRadius, orbitPosition, toScene } from './orbit';
 
 type TabType = 'info' | 'compare' | 'data' | 'kepler' | 'quiz';
@@ -947,7 +947,7 @@ function InfoPanel({ planet, onClose }: { planet: PlanetData | null; onClose: ()
 
       {/* Fun fact */}
       <div className="bg-gradient-to-r from-indigo-900/40 to-purple-900/40 rounded-lg p-3 mb-4 border border-indigo-700/20">
-        <p className="text-indigo-200 text-xs italic">💡 {planet.funFactEs}</p>
+        <p className="text-indigo-200 text-xs italic">💡 {getLang() === 'es' ? planet.funFactEs : getLang() === 'en' ? planet.funFact : FUNFACT_FR[planet.id]}</p>
       </div>
 
       {/* Physical properties */}

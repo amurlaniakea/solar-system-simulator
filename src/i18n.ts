@@ -110,7 +110,7 @@ const DICT: Record<string, [string, string]> = {
   "¿Cuál es el planeta más grande del sistema solar?": ["Which is the largest planet in the Solar System?", "Quelle est la plus grande planète du Système solaire ?"],
   "Júpiter es el planeta más grande, con un diámetro de 142,984 km, más de 11 veces el de la Tierra.": ["Jupiter is the largest: 142,984 km across, over 11 times Earth’s diameter.", "Jupiter est la plus grande : 142 984 km de diamètre, plus de 11 fois celui de la Terre."],
   "¿Qué planeta tiene la mayor cantidad de lunas conocidas?": ["Which planet has the most known moons?", "Quelle planète a le plus de lunes connues ?"],
-  "Saturno tiene 146 lunas conocidas, superando a Júpiter con 95.": ["Saturn has 146 known moons, ahead of Jupiter with 95.", "Saturne a 146 lunes connues, devant Jupiter avec 95."],
+  "Saturno tiene 293 lunas conocidas, superando a Júpiter con 115 (recuento de enero de 2027).": ["Saturn has 293 known moons, ahead of Jupiter with 115 (count as of January 2027).", "Saturne a 293 lunes connues, devant Jupiter avec 115 (chiffres de janvier 2027)."],
   "¿Cuál es el planeta más denso del sistema solar?": ["Which is the densest planet?", "Quelle est la planète la plus dense ?"],
   "La Tierra tiene la mayor densidad (5.51 g/cm³) de todos los planetas.": ["Earth has the highest density of all planets (5.51 g/cm³).", "La Terre a la plus forte densité des planètes (5,51 g/cm³)."],
   "¿Qué planeta rota de forma retrógrada (en sentido contrario)?": ["Which planet has retrograde rotation?", "Quelle planète a une rotation rétrograde ?"],
@@ -165,3 +165,19 @@ const DICT: Record<string, [string, string]> = {
 export function tr(es: string): string {
   return current === 'es' ? es : DICT[es]?.[current === 'en' ? 0 : 1] ?? es;
 }
+
+export const FUNFACT_FR: Record<string, string> = {
+  mercury: "Un jour sur Mercure (d’un lever de Soleil au suivant) dure 176 jours terrestres, le double de son année !",
+  venus: "Vénus tourne à l’envers et son jour est plus long que son année !",
+  earth: "La Terre est la seule planète qui ne porte pas le nom d’une divinité grecque ou romaine.",
+  mars: "Mars possède le plus haut volcan du Système solaire : Olympus Mons (21,9 km).",
+  jupiter: "La Grande Tache rouge de Jupiter est une tempête plus grande que la Terre, qui dure depuis des siècles.",
+  saturn: "Saturne est si peu dense qu’elle flotterait sur l’eau.",
+  uranus: "Uranus tourne couchée sur le côté, son axe étant incliné de 97,77°.",
+  neptune: "Neptune a les vents les plus violents du Système solaire, jusqu’à 2 100 km/h.",
+  ceres: "Cérès est le plus gros objet de la ceinture d’astéroïdes, dont elle contient environ un tiers de la masse.",
+  pluto: "Pluton et Charon, sa plus grande lune, sont en rotation synchrone et se montrent toujours la même face.",
+  haumea: "Hauméa a une forme d’œuf à cause de sa rotation très rapide (3,9 heures seulement).",
+  makemake: "Makémaké porte le nom du dieu rapanui de la fertilité ; c’est un objet rougeâtre de la ceinture de Kuiper.",
+  eris: "Éris est plus massive que Pluton ; sa découverte a entraîné le reclassement de Pluton en planète naine.",
+};
