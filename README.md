@@ -88,3 +88,9 @@ La licencia AGPL-3.0-or-later garantiza que si el software se ejecuta como servi
 ## 🏷️ Temas
 
 `astronomy` `solar-system` `simulation` `education` `kepler` `planets` `dwarf-planets` `asteroid-belt` `kuiper-belt` `habitable-zone` `react` `typescript` `vite` `agpl`
+
+---
+
+Tecnósfera al servicio de la Biósfera. La Paz Es El Camino.
+
+© 2026 Pedro Sordo Martínez · [Código fuente](https://github.com/amurlaniakea/solar-system-simulator) · [MagoPredator SPAIN](https://dev.to/magopredator) · AGPL-3.0-or-later

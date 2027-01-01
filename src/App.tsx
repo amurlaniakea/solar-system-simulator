@@ -624,7 +624,7 @@ export default function App() {
               Sistema Solar Interactivo
             </h1>
             <p className="text-indigo-400 text-[10px] md:text-xs">
-              Herramienta educativa de astronomía • 8 planetas + 5 planetas enanos
+              Herramienta educativa de astronomía • 8 planetas + 5 planetas enanos • Tecnósfera al servicio de la Biósfera.
             </p>
           </div>
         </div>
@@ -835,6 +835,15 @@ export default function App() {
           </button>
         </div>
       </div>
+      <footer className="shrink-0 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-3 py-1.5 text-[11px] text-indigo-300 bg-indigo-950/80 border-t border-indigo-800/40">
+        <span>© 2026 Pedro Sordo Martínez</span>
+        <a href="https://github.com/amurlaniakea/solar-system-simulator" target="_blank" rel="noopener" className="underline hover:text-white">Código fuente</a>
+        <a href="https://github.com/amurlaniakea/solar-system-simulator/blob/main/LICENSE" target="_blank" rel="noopener" className="underline hover:text-white">AGPL-3.0-or-later</a>
+        <a href="https://dev.to/magopredator" target="_blank" rel="me noopener" className="font-bold hover:underline">
+          <span className="text-green-400">MagoPredator</span> <span className="text-red-500">SPAIN</span>
+        </a>
+        <span className="italic">La Paz Es El Camino.</span>
+      </footer>
     </div>
   );
 }
