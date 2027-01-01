@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { planetsData, PlanetData, SUN_DATA, QUIZ_QUESTIONS, ASTEROID_BELT, KUIPER_BELT } from './data/planetData';
+import { auToRadius, orbitPosition, toScene } from './orbit';
 
 type TabType = 'info' | 'compare' | 'data' | 'kepler' | 'quiz';
 
@@ -29,6 +30,21 @@ function project3D(
     y: centerY + y2,
     depth: z2,
   };
+}
+
+// Belt particles: distance in AU, random plane (gives the belt its thickness)
+function makeBelt(
+  belt: { innerAU: number; outerAU: number; maxIncDeg: number; particleCount: number },
+  size: [number, number], opacity: [number, number]
+) {
+  return Array.from({ length: belt.particleCount }, () => ({
+    angle: Math.random() * Math.PI * 2,
+    au: belt.innerAU + Math.random() * (belt.outerAU - belt.innerAU),
+    node: Math.random() * Math.PI * 2,
+    inc: (Math.random() * belt.maxIncDeg * Math.PI) / 180,
+    size: size[0] + Math.random() * size[1],
+    opacity: opacity[0] + Math.random() * opacity[1],
+  }));
 }
 
 export default function App() {
@@ -90,45 +106,8 @@ export default function App() {
   useEffect(() => { tiltRef.current = tilt; }, [tilt]);
   useEffect(() => { rotRef.current = viewRotation; }, [viewRotation]);
 
-  // Generate asteroid belt particles (memoized)
-  const asteroidParticles = useMemo(() => {
-    const particles: { angle: number; radius: number; size: number; opacity: number; speed: number }[] = [];
-    for (let i = 0; i < ASTEROID_BELT.particleCount; i++) {
-      particles.push({
-        angle: Math.random() * Math.PI * 2,
-        radius: ASTEROID_BELT.innerRadius + Math.random() * (ASTEROID_BELT.outerRadius - ASTEROID_BELT.innerRadius),
-        size: Math.random() * 1.6 + 0.8,
-        opacity: Math.random() * 0.4 + 0.55,
-        speed: 0.0001 + Math.random() * 0.0003,
-      });
-    }
-    return particles;
-  }, []);
-
-  // Generate Kuiper belt particles
-  const kuiperParticles = useMemo(() => {
-    const particles: { angle: number; radius: number; size: number; opacity: number; speed: number; inclination: number }[] = [];
-    for (let i = 0; i < KUIPER_BELT.particleCount; i++) {
-      particles.push({
-        angle: Math.random() * Math.PI * 2,
-        radius: KUIPER_BELT.innerRadius + Math.random() * (KUIPER_BELT.outerRadius - KUIPER_BELT.innerRadius),
-        size: Math.random() * 1.2 + 0.2,
-        opacity: Math.random() * 0.2 + 0.05,
-        speed: 0.00002 + Math.random() * 0.0001,
-        inclination: (Math.random() - 0.5) * 0.3,
-      });
-    }
-    return particles;
-  }, []);
-
-  // Time counter
-  useEffect(() => {
-    if (!isPlaying) return;
-    const interval = setInterval(() => {
-      setElapsedTime((prev) => prev + speed * 0.01);
-    }, 16);
-    return () => clearInterval(interval);
-  }, [isPlaying, speed]);
+  const asteroidParticles = useMemo(() => makeBelt(ASTEROID_BELT, [0.8, 1.6], [0.55, 0.4]), []);
+  const kuiperParticles = useMemo(() => makeBelt(KUIPER_BELT, [0.9, 1.2], [0.4, 0.35]), []);
 
   const drawSolarSystem = useCallback(() => {
     const canvas = canvasRef.current;
@@ -166,8 +145,8 @@ export default function App() {
 
     // Habitable zone
     if (showHabitableRef.current) {
-      const innerR = 120 * z;
-      const outerR = 170 * z;
+      const innerR = auToRadius(0.95) * z;
+      const outerR = auToRadius(1.67) * z;
       // Draw as projected ellipse
       const steps = 60;
       ctx.fillStyle = 'rgba(0, 255, 100, 0.04)';
@@ -233,8 +212,7 @@ export default function App() {
         const isDwarf = planet.type === 'dwarf';
         if (isDwarf && !showDwarfRef.current) return;
 
-        const orbitR = planet.orbitRadius * z;
-        const steps = 80;
+        const steps = 180;
 
         drawables.push({
           depth: -10000, // orbits always behind
@@ -243,21 +221,16 @@ export default function App() {
             ctx.strokeStyle = isSelected
               ? `${planet.color}60`
               : isDwarf
-                ? 'rgba(255, 255, 255, 0.04)'
-                : 'rgba(255, 255, 255, 0.08)';
+                ? 'rgba(255, 255, 255, 0.12)'
+                : 'rgba(255, 255, 255, 0.2)';
             ctx.lineWidth = isSelected ? 1.5 : isDwarf ? 0.3 : 0.5;
             if (isDwarf) ctx.setLineDash([3, 4]);
             else ctx.setLineDash([]);
 
             ctx.beginPath();
             for (let i = 0; i <= steps; i++) {
-              const a = (i / steps) * Math.PI * 2;
-              const px = Math.cos(a) * orbitR;
-              const pz = Math.sin(a) * orbitR;
-              // Apply orbital inclination
-              const py3d = Math.sin(a) * orbitR * Math.sin(planet.orbitalAngleRad);
-              const pz3d = pz * Math.cos(planet.orbitalAngleRad);
-              const proj = project3D(px, py3d, pz3d, centerX, centerY, t, rot);
+              const pos = orbitPosition(planet, (i / steps) * Math.PI * 2);
+              const proj = project3D(pos.x * z, pos.y * z, pos.z * z, centerX, centerY, t, rot);
               if (i === 0) ctx.moveTo(proj.x, proj.y);
               else ctx.lineTo(proj.x, proj.y);
             }
@@ -268,65 +241,43 @@ export default function App() {
       });
     }
 
-    // Asteroid belt
-    if (showAsteroidRef.current) {
+    // Belts: the far half is drawn behind the Sun, the near half in front
+    const drawBelt = (
+      particles: ReturnType<typeof makeBelt>, rgb: string, scale: number, front: boolean
+    ) => {
+      particles.forEach((p) => {
+        const pos = toScene(p.au, p.angle, p.node, p.inc);
+        const proj = project3D(pos.x * z, pos.y * z, pos.z * z, centerX, centerY, t, rot);
+        if (proj.depth >= 0 !== front) return;
+        ctx.fillStyle = `rgba(${rgb}, ${p.opacity})`;
+        ctx.beginPath();
+        ctx.arc(proj.x, proj.y, Math.max(0.6, p.size * z * scale), 0, Math.PI * 2);
+        ctx.fill();
+      });
+    };
+    const drawBeltLabel = (text: string, au: number, angle: number, color: string) => {
+      const pos = toScene(au, angle, 0, 0);
+      const proj = project3D(pos.x * z, 0, pos.z * z, centerX, centerY, t, rot);
+      ctx.fillStyle = color;
+      ctx.font = '11px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(text, proj.x, proj.y - 8);
+    };
+    [false, true].forEach((front) => {
       drawables.push({
-        depth: -5000,
+        depth: front ? 0.5 : -5000,
         draw: () => {
-          asteroidParticles.forEach((p) => {
-            const px = Math.cos(p.angle) * p.radius * z;
-            const pz = Math.sin(p.angle) * p.radius * z;
-            const proj = project3D(px, 0, pz, centerX, centerY, t, rot);
-            ctx.fillStyle = `rgba(205, 185, 150, ${p.opacity})`;
-            ctx.beginPath();
-            ctx.arc(proj.x, proj.y, Math.max(0.8, p.size * z), 0, Math.PI * 2);
-            ctx.fill();
-          });
-          // Belt label
-          const labelAngle = Math.PI * 0.25;
-          const labelR = (ASTEROID_BELT.innerRadius + ASTEROID_BELT.outerRadius) / 2 * z;
-          const lproj = project3D(
-            Math.cos(labelAngle) * labelR, 0,
-            Math.sin(labelAngle) * labelR,
-            centerX, centerY, t, rot
-          );
-          ctx.fillStyle = 'rgba(225, 205, 170, 0.9)';
-          ctx.font = '11px monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText('Cinturón de Asteroides', lproj.x, lproj.y - 8);
+          if (showAsteroidRef.current) {
+            drawBelt(asteroidParticles, '205, 185, 150', 1, front);
+            if (front) drawBeltLabel('Cinturón de Asteroides', 2.7, Math.PI * 0.25, 'rgba(225, 205, 170, 0.9)');
+          }
+          if (showKuiperRef.current) {
+            drawBelt(kuiperParticles, '120, 155, 215', 0.9, front);
+            if (front) drawBeltLabel('Cinturón de Kuiper', 40, Math.PI * 1.75, 'rgba(140, 170, 220, 0.7)');
+          }
         },
       });
-    }
-
-    // Kuiper belt
-    if (showKuiperRef.current) {
-      drawables.push({
-        depth: -4000,
-        draw: () => {
-          kuiperParticles.forEach((p) => {
-            const px = Math.cos(p.angle) * p.radius * z;
-            const pz = Math.sin(p.angle) * p.radius * z;
-            const py = p.inclination * p.radius * z * 0.1;
-            const proj = project3D(px, py, pz, centerX, centerY, t, rot);
-            ctx.fillStyle = `rgba(100, 130, 180, ${p.opacity})`;
-            ctx.beginPath();
-            ctx.arc(proj.x, proj.y, p.size * z * 0.4, 0, Math.PI * 2);
-            ctx.fill();
-          });
-          const labelAngle = Math.PI * 1.75;
-          const labelR = (KUIPER_BELT.innerRadius + KUIPER_BELT.outerRadius) / 2 * z;
-          const lproj = project3D(
-            Math.cos(labelAngle) * labelR, 0,
-            Math.sin(labelAngle) * labelR,
-            centerX, centerY, t, rot
-          );
-          ctx.fillStyle = 'rgba(100, 130, 180, 0.3)';
-          ctx.font = '9px monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText('Cinturón de Kuiper', lproj.x, lproj.y - 8);
-        },
-      });
-    }
+    });
 
     // Sun (always at center)
     const sunProj = project3D(0, 0, 0, centerX, centerY, t, rot);
@@ -381,12 +332,8 @@ export default function App() {
       const isDwarf = planet.type === 'dwarf';
       if (isDwarf && !showDwarfRef.current) return;
 
-      const orbitR = planet.orbitRadius * z;
-      const px3d = Math.cos(planet.angle) * orbitR;
-      const pz3d = Math.sin(planet.angle) * orbitR * Math.cos(planet.orbitalAngleRad);
-      const py3d = Math.sin(planet.angle) * orbitR * Math.sin(planet.orbitalAngleRad);
-
-      const proj = project3D(px3d, py3d, pz3d, centerX, centerY, t, rot);
+      const pos = orbitPosition(planet, planet.angle);
+      const proj = project3D(pos.x * z, pos.y * z, pos.z * z, centerX, centerY, t, rot);
       const r = planet.radius * z * (isDwarf ? 0.8 : 1);
 
       const isHovered = hoveredRef.current === planet.id;
@@ -401,10 +348,8 @@ export default function App() {
           ctx.beginPath();
           for (let i = 0; i < 15; i++) {
             const trailAngle = planet.angle - i * 0.025;
-            const tpx = Math.cos(trailAngle) * orbitR;
-            const tpz = Math.sin(trailAngle) * orbitR * Math.cos(planet.orbitalAngleRad);
-            const tpy = Math.sin(trailAngle) * orbitR * Math.sin(planet.orbitalAngleRad);
-            const tproj = project3D(tpx, tpy, tpz, centerX, centerY, t, rot);
+            const tp = orbitPosition(planet, trailAngle);
+            const tproj = project3D(tp.x * z, tp.y * z, tp.z * z, centerX, centerY, t, rot);
             if (i === 0) ctx.moveTo(tproj.x, tproj.y);
             else ctx.lineTo(tproj.x, tproj.y);
           }
@@ -521,6 +466,10 @@ export default function App() {
     drawables.forEach((d) => d.draw());
 
     // HUD
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+    ctx.font = '10px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('Distancias en escala logarítmica · Tamaños no a escala', width / 2, 14);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
     ctx.font = '10px monospace';
     ctx.textAlign = 'left';
@@ -536,12 +485,13 @@ export default function App() {
           angle: planet.angle + planet.speed * 0.008 * speedRef.current,
         }))
       );
-      // Also animate asteroid belt
+      setElapsedTime((prev) => prev + (0.008 * speedRef.current) / (2 * Math.PI));
+      // Belts follow Kepler's third law: n = a^-1.5 in Earth units
       asteroidParticles.forEach((p) => {
-        p.angle += p.speed * speedRef.current;
+        p.angle += Math.pow(p.au, -1.5) * 0.008 * speedRef.current;
       });
       kuiperParticles.forEach((p) => {
-        p.angle += p.speed * speedRef.current;
+        p.angle += Math.pow(p.au, -1.5) * 0.008 * speedRef.current;
       });
     }
     drawSolarSystem();
@@ -573,11 +523,8 @@ export default function App() {
     if (!canvas) return null;
     const centerX = canvas.width / 2 + panOffset.x;
     const centerY = canvas.height / 2 + panOffset.y;
-    const orbitR = planet.orbitRadius * zoom;
-    const px3d = Math.cos(planet.angle) * orbitR;
-    const pz3d = Math.sin(planet.angle) * orbitR * Math.cos(planet.orbitalAngleRad);
-    const py3d = Math.sin(planet.angle) * orbitR * Math.sin(planet.orbitalAngleRad);
-    return project3D(px3d, py3d, pz3d, centerX, centerY, tilt, viewRotation);
+    const pos = orbitPosition(planet, planet.angle);
+    return project3D(pos.x * zoom, pos.y * zoom, pos.z * zoom, centerX, centerY, tilt, viewRotation);
   }, [panOffset, zoom, tilt, viewRotation]);
 
   const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
@@ -664,7 +611,7 @@ export default function App() {
   };
 
   const speedOptions = [0.25, 0.5, 1, 2, 5, 10, 50];
-  const yearsElapsed = (elapsedTime * 365.25 / (2 * Math.PI)).toFixed(2);
+  const yearsElapsed = elapsedTime.toFixed(2);
 
   return (
     <div className="w-full h-screen bg-[#050520] flex flex-col overflow-hidden select-none">

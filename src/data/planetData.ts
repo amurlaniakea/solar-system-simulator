@@ -8,7 +8,6 @@ export interface PlanetData {
   typeEs: string;
   // Visual
   radius: number;
-  orbitRadius: number;
   color: string;
   colorDark: string;
   // Physical
@@ -62,7 +61,6 @@ export const planetsData: PlanetData[] = [
     type: 'rocky',
     typeEs: 'Planeta rocoso',
     radius: 4,
-    orbitRadius: 65,
     color: '#b5b5b5',
     colorDark: '#6b6b6b',
     diameter: 4879,
@@ -96,7 +94,6 @@ export const planetsData: PlanetData[] = [
     type: 'rocky',
     typeEs: 'Planeta rocoso',
     radius: 7,
-    orbitRadius: 100,
     color: '#e8cda0',
     colorDark: '#a08050',
     diameter: 12104,
@@ -130,7 +127,6 @@ export const planetsData: PlanetData[] = [
     type: 'rocky',
     typeEs: 'Planeta rocoso',
     radius: 8,
-    orbitRadius: 140,
     color: '#4da6ff',
     colorDark: '#1a5c99',
     diameter: 12756,
@@ -164,7 +160,6 @@ export const planetsData: PlanetData[] = [
     type: 'rocky',
     typeEs: 'Planeta rocoso',
     radius: 5,
-    orbitRadius: 185,
     color: '#e07040',
     colorDark: '#8b3a1a',
     diameter: 6792,
@@ -198,7 +193,6 @@ export const planetsData: PlanetData[] = [
     type: 'gas_giant',
     typeEs: 'Gigante gaseoso',
     radius: 20,
-    orbitRadius: 260,
     color: '#d4a574',
     colorDark: '#8b6040',
     diameter: 142984,
@@ -232,7 +226,6 @@ export const planetsData: PlanetData[] = [
     type: 'gas_giant',
     typeEs: 'Gigante gaseoso',
     radius: 17,
-    orbitRadius: 340,
     color: '#e8d5a3',
     colorDark: '#a09060',
     diameter: 120536,
@@ -266,7 +259,6 @@ export const planetsData: PlanetData[] = [
     type: 'ice_giant',
     typeEs: 'Gigante helado',
     radius: 12,
-    orbitRadius: 410,
     color: '#7ec8e3',
     colorDark: '#3a7a8f',
     diameter: 51118,
@@ -300,7 +292,6 @@ export const planetsData: PlanetData[] = [
     type: 'ice_giant',
     typeEs: 'Gigante helado',
     radius: 11,
-    orbitRadius: 470,
     color: '#4169e1',
     colorDark: '#1a3a8a',
     diameter: 49528,
@@ -335,7 +326,6 @@ export const planetsData: PlanetData[] = [
     type: 'dwarf',
     typeEs: 'Planeta enano (Cinturón de asteroides)',
     radius: 2.5,
-    orbitRadius: 220,
     color: '#9e9e9e',
     colorDark: '#5a5a5a',
     diameter: 946,
@@ -369,7 +359,6 @@ export const planetsData: PlanetData[] = [
     type: 'dwarf',
     typeEs: 'Planeta enano (Cinturón de Kuiper)',
     radius: 3,
-    orbitRadius: 530,
     color: '#c4a882',
     colorDark: '#7a6040',
     diameter: 2376,
@@ -403,7 +392,6 @@ export const planetsData: PlanetData[] = [
     type: 'dwarf',
     typeEs: 'Planeta enano (Cinturón de Kuiper)',
     radius: 2,
-    orbitRadius: 570,
     color: '#d4c8b0',
     colorDark: '#8a7e68',
     diameter: 1638,
@@ -437,7 +425,6 @@ export const planetsData: PlanetData[] = [
     type: 'dwarf',
     typeEs: 'Planeta enano (Cinturón de Kuiper)',
     radius: 2.2,
-    orbitRadius: 600,
     color: '#b8956a',
     colorDark: '#6e5535',
     diameter: 1430,
@@ -471,7 +458,6 @@ export const planetsData: PlanetData[] = [
     type: 'dwarf',
     typeEs: 'Planeta enano (Disco disperso)',
     radius: 2.5,
-    orbitRadius: 650,
     color: '#e0e0e0',
     colorDark: '#808080',
     diameter: 2326,
@@ -506,18 +492,18 @@ export const dwarfPlanets = planetsData.filter(p => p.type === 'dwarf');
 
 // Asteroid belt parameters
 export const ASTEROID_BELT = {
-  innerRadius: 195, // between Mars and Ceres
-  outerRadius: 245, // between Ceres and Jupiter
+  innerAU: 2.1,
+  outerAU: 3.3,
+  maxIncDeg: 10,
   particleCount: 900,
-  color: 'rgba(150, 140, 120, 0.3)',
 };
 
 // Kuiper belt parameters
 export const KUIPER_BELT = {
-  innerRadius: 500,
-  outerRadius: 680,
-  particleCount: 200,
-  color: 'rgba(100, 120, 160, 0.15)',
+  innerAU: 30,
+  outerAU: 50,
+  maxIncDeg: 15,
+  particleCount: 300,
 };
 
 export const QUIZ_QUESTIONS = [
