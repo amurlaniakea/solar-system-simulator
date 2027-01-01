@@ -891,7 +891,7 @@ function InfoPanel({ planet, onClose }: { planet: PlanetData | null; onClose: ()
               <p>• <strong>Ceres</strong> — Cinturón de asteroides (2.77 UA)</p>
               <p>• <strong>Plutón</strong> — Cinturón de Kuiper (39.5 UA)</p>
               <p>• <strong>Haumea</strong> — Cinturón de Kuiper (43.3 UA)</p>
-              <p>• <strong>Makemake</strong> — Cinturón de Kuiper (45.8 UA)</p>
+              <p>• <strong>Makemake</strong> — Cinturón de Kuiper (45.4 UA)</p>
               <p>• <strong>Eris</strong> — Disco disperso (67.7 UA)</p>
             </div>
           </div>
@@ -1411,10 +1411,10 @@ function QuizPanel() {
           />
         </div>
         <p className="text-indigo-400 text-xs mb-4">
-          {percentage >= 80 ? '¡Excelente! Dominas la astronomía del sistema solar.' :
-           percentage >= 60 ? '¡Bien hecho! Tienes buenos conocimientos.' :
+          {percentage >= 80 ? tr('¡Excelente! Dominas la astronomía del sistema solar.') :
+           percentage >= 60 ? tr('¡Bien hecho! Tienes buenos conocimientos.') :
            percentage >= 40 ? 'No está mal, pero puedes mejorar.' :
-           'Sigue estudiando, ¡la práctica hace al maestro!'}
+           tr('Sigue estudiando, ¡la práctica hace al maestro!')}
         </p>
         <button
           onClick={resetQuiz}
@@ -1441,12 +1441,12 @@ function QuizPanel() {
       </div>
 
       <div className="flex justify-between text-[10px] text-indigo-400 mb-3">
-        <span>Aciertos: {score}</span>
+        <span>{tr('Aciertos')}: {score}</span>
         <span>{tr("Preguntas")}: {answered}</span>
       </div>
 
       <div className="bg-indigo-900/30 rounded-lg p-3 mb-3 border border-indigo-800/20">
-        <p className="text-white text-sm font-medium">{question.question}</p>
+        <p className="text-white text-sm font-medium">{tr(question.question)}</p>
       </div>
 
       <div className="space-y-2 mb-3">
@@ -1465,7 +1465,7 @@ function QuizPanel() {
               className={`w-full text-left px-3 py-2 rounded-lg border text-xs transition-all ${style}`}
             >
               <span className="font-medium mr-2">{String.fromCharCode(65 + idx)}.</span>
-              {option}
+              {tr(option)}
             </button>
           );
         })}
@@ -1478,13 +1478,13 @@ function QuizPanel() {
               ? 'bg-green-900/20 border-green-700/30 text-green-300'
               : 'bg-red-900/20 border-red-700/30 text-red-300'
           }`}>
-            {selectedAnswer === question.correct ? '✅ ¡Correcto!' : '❌ Incorrecto.'} {question.explanation}
+            {selectedAnswer === question.correct ? tr('✅ ¡Correcto!') : tr('❌ Incorrecto.')} {tr(question.explanation)}
           </div>
           <button
             onClick={nextQuestion}
             className="w-full py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-all"
           >
-            {currentQ < QUIZ_QUESTIONS.length - 1 ? 'Siguiente pregunta →' : 'Ver resultados'}
+            {currentQ < QUIZ_QUESTIONS.length - 1 ? tr('Siguiente pregunta →') : tr('Ver resultados')}
           </button>
         </div>
       )}

@@ -432,7 +432,7 @@ export const planetsData: PlanetData[] = [
     massValue: 0.00052,
     gravity: 0.5,
     density: 1.4,
-    semiMajorAxis: 45.79,
+    semiMajorAxis: 45.43,
     eccentricity: 0.1559,
     orbitalPeriodDays: 111845,
     orbitalPeriodDisplay: '306.3 años',
