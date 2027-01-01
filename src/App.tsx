@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { planetsData, PlanetData, SUN_DATA, QUIZ_QUESTIONS, ASTEROID_BELT, KUIPER_BELT } from './data/planetData';
-import { tr, getLang, setLang, FUNFACT_FR } from './i18n';
+import { tr, trUnits, getLang, setLang, FUNFACT_FR } from './i18n';
 import { auToRadius, orbitPosition, toScene } from './orbit';
 
 type TabType = 'info' | 'compare' | 'data' | 'kepler' | 'quiz';
@@ -876,23 +876,23 @@ function InfoPanel({ planet, onClose }: { planet: PlanetData | null; onClose: ()
           <div>
             <h4 className="text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-1.5">{tr('☀️ El Sol')}</h4>
             <div className="bg-indigo-900/30 rounded-lg p-3 space-y-1">
-              <InfoLine label={tr('Tipo')} value={SUN_DATA.type} />
+              <InfoLine label={tr('Tipo')} value={tr(SUN_DATA.type)} />
               <InfoLine label={tr('Diámetro')} value={SUN_DATA.diameter} />
               <InfoLine label={tr('Masa')} value={SUN_DATA.mass} />
-              <InfoLine label={tr('Temperatura')} value={SUN_DATA.temperature} />
-              <InfoLine label={tr('Edad')} value={SUN_DATA.age} />
-              <InfoLine label={tr('Composición')} value={SUN_DATA.composition} />
+              <InfoLine label={tr('Temperatura')} value={tr(SUN_DATA.temperature)} />
+              <InfoLine label={tr('Edad')} value={tr(SUN_DATA.age)} />
+              <InfoLine label={tr('Composición')} value={tr(SUN_DATA.composition)} />
             </div>
           </div>
 
           <div>
             <h4 className="text-purple-300 text-xs font-semibold uppercase tracking-wider mb-1.5">{tr('✦ Planetas Enanos')}</h4>
             <div className="bg-purple-900/20 rounded-lg p-2.5 text-[10px] text-purple-200 space-y-1">
-              <p>• <strong>Ceres</strong> — Cinturón de asteroides (2.77 UA)</p>
-              <p>• <strong>Plutón</strong> — Cinturón de Kuiper (39.5 UA)</p>
-              <p>• <strong>Haumea</strong> — Cinturón de Kuiper (43.3 UA)</p>
-              <p>• <strong>Makemake</strong> — Cinturón de Kuiper (45.4 UA)</p>
-              <p>• <strong>Eris</strong> — Disco disperso (67.7 UA)</p>
+              <p>• <strong>{tr('Ceres')}</strong> — {tr('Cinturón de asteroides')} (2.77 {getLang() === 'en' ? 'AU' : 'UA'})</p>
+              <p>• <strong>{tr('Plutón')}</strong> — {tr('Cinturón de Kuiper')} (39.5 {getLang() === 'en' ? 'AU' : 'UA'})</p>
+              <p>• <strong>{tr('Haumea')}</strong> — {tr('Cinturón de Kuiper')} (43.3 {getLang() === 'en' ? 'AU' : 'UA'})</p>
+              <p>• <strong>{tr('Makemake')}</strong> — {tr('Cinturón de Kuiper')} (45.4 {getLang() === 'en' ? 'AU' : 'UA'})</p>
+              <p>• <strong>{tr('Eris')}</strong> — {tr('Disco disperso')} (67.7 {getLang() === 'en' ? 'AU' : 'UA'})</p>
             </div>
           </div>
 
@@ -937,7 +937,7 @@ function InfoPanel({ planet, onClose }: { planet: PlanetData | null; onClose: ()
             <div className="flex items-center gap-2">
               <span className="text-indigo-400 text-xs">{planet.name}</span>
               <span className={`text-[10px] px-1.5 py-0.5 rounded border ${typeColors[planet.type]}`}>
-                {planet.typeEs}
+                {tr(planet.typeEs)}
               </span>
             </div>
           </div>
@@ -964,19 +964,19 @@ function InfoPanel({ planet, onClose }: { planet: PlanetData | null; onClose: ()
       <Section title={tr('Datos Orbitales')}>
         <InfoLine label={tr('Semieje mayor')} value={`${planet.semiMajorAxis} UA`} />
         <InfoLine label={tr('Excentricidad')} value={planet.eccentricity.toString()} />
-        <InfoLine label={tr('Período orbital')} value={planet.orbitalPeriodDisplay} />
-        <InfoLine label={tr('Período de rotación')} value={`${Math.abs(planet.rotationPeriodHours).toFixed(1)} h${planet.rotationPeriodHours < 0 ? ' (retrógrado)' : ''}`} />
+        <InfoLine label={tr('Período orbital')} value={trUnits(planet.orbitalPeriodDisplay)} />
+        <InfoLine label={tr('Período de rotación')} value={`${Math.abs(planet.rotationPeriodHours).toFixed(1)} h${planet.rotationPeriodHours < 0 ? ` (${tr('retrógrado')})` : ''}`} />
         <InfoLine label={tr('Inclinación axial')} value={`${planet.axialTilt}°`} />
         <InfoLine label={tr('Inclinación orbital')} value={`${planet.orbitalInclination}°`} />
       </Section>
 
       {/* Environment */}
       <Section title={tr('Características')}>
-        <InfoLine label={tr('Atmósfera')} value={planet.atmosphere} />
+        <InfoLine label={tr('Atmósfera')} value={tr(planet.atmosphere)} />
         <InfoLine label={tr('Lunas')} value={planet.moons.toString()} />
         <InfoLine label={tr('Anillos')} value={tr(planet.hasRings ? 'Sí' : 'No')} />
         <InfoLine label={tr('Campo magnético')} value={tr(planet.magneticField ? 'Sí' : 'No')} />
-        <InfoLine label={tr('Descubierto')} value={planet.knownSince} />
+        <InfoLine label={tr('Descubierto')} value={tr(planet.knownSince)} />
       </Section>
 
       {/* Gravity comparison */}
@@ -1017,7 +1017,7 @@ function ComparePanel({ planets, selected, onChange }: { planets: PlanetData[]; 
     { label: tr('Masa (vs Tierra)'), v1: p1.massValue, v2: p2.massValue, unit: 'x', format: (v: number) => v.toFixed(3) },
     { label: tr('Lunas'), v1: p1.moons, v2: p2.moons, unit: '', format: (v: number) => v.toString() },
     { label: tr('Temp. media'), v1: p1.meanTempC, v2: p2.meanTempC, unit: '°C', format: (v: number) => v.toString() },
-    { label: tr('Período orbital'), v1: p1.orbitalPeriodDays, v2: p2.orbitalPeriodDays, unit: 'días', format: (v: number) => v.toLocaleString() },
+    { label: tr('Período orbital'), v1: p1.orbitalPeriodDays, v2: p2.orbitalPeriodDays, unit: tr('días'), format: (v: number) => v.toLocaleString() },
   ];
 
   return (

@@ -160,6 +160,32 @@ const DICT: Record<string, [string, string]> = {
   "❌ Incorrecto.": ["❌ Incorrect.", "❌ Incorrect."],
   "Siguiente pregunta →": ["Next question →", "Question suivante →"],
   "Ver resultados": ["See results", "Voir les résultats"],
+  "Estrella G2V": ["G2V star", "Étoile G2V"],
+  "5,500 °C (superficie)": ["5,500 °C (surface)", "5 500 °C (surface)"],
+  "4,600 millones de años": ["4.6 billion years", "4,6 milliards d’années"],
+  "73% Hidrógeno, 25% Helio": ["73% hydrogen, 25% helium", "73 % hydrogène, 25 % hélium"],
+  "Antigüedad": ["Antiquity", "Antiquité"],
+  "78% N₂, 21% O₂, 1% Ar y otros": ["78% N₂, 21% O₂, 1% Ar and others", "78 % N₂, 21 % O₂, 1 % Ar et autres"],
+  "90% H₂, 10% He (con bandas de amoníaco)": ["90% H₂, 10% He (with ammonia bands)", "90 % H₂, 10 % He (bandes d’ammoniac)"],
+  "96% H₂, 3% He (con trazas de metano)": ["96% H₂, 3% He (methane traces)", "96 % H₂, 3 % He (traces de méthane)"],
+  "96.5% CO₂, 3.5% N₂ (presión 92 atm)": ["96.5% CO₂, 3.5% N₂ (92 atm)", "96,5 % CO₂, 3,5 % N₂ (92 atm)"],
+  "Posiblemente trazas de N₂ cuando está cerca del perihelio": ["Possible N₂ traces near perihelion", "Traces possibles de N₂ près du périhélie"],
+  "Posiblemente trazas de N₂ y CH₄": ["Possible traces of N₂ and CH₄", "Traces possibles de N₂ et CH₄"],
+  "Posiblemente trazas de metano congelado": ["Possible traces of frozen methane", "Traces possibles de méthane gelé"],
+  "Prácticamente inexistente (trazas de O₂, Na, H₂)": ["Almost none (traces of O₂, Na, H₂)", "Quasi inexistante (traces d’O₂, Na, H₂)"],
+  "Prácticamente inexistente (trazas de vapor de agua)": ["Almost none (water vapour traces)", "Quasi inexistante (traces de vapeur d’eau)"],
+  "Trazas de N₂, CH₄ y CO (muy tenue)": ["Traces of N₂, CH₄ and CO (very thin)", "Traces de N₂, CH₄ et CO (très ténue)"],
+  "retrógrado": ["retrograde", "rétrograde"],
+  "días": ["days", "jours"],
+  "Planeta rocoso": ["Rocky planet", "Planète rocheuse"],
+  "Gigante gaseoso": ["Gas giant", "Géante gazeuse"],
+  "Gigante de hielo": ["Ice giant", "Géante de glace"],
+  "Planeta enano": ["Dwarf planet", "Planète naine"],
+  "Planeta enano (Cinturón de asteroides)": ["Dwarf planet (asteroid belt)", "Planète naine (ceinture d’astéroïdes)"],
+  "Planeta enano (Cinturón de Kuiper)": ["Dwarf planet (Kuiper belt)", "Planète naine (ceinture de Kuiper)"],
+  "Planeta enano (Disco disperso)": ["Dwarf planet (scattered disc)", "Planète naine (disque épars)"],
+  "Disco disperso": ["Scattered disc", "Disque épars"],
+  "Gigante helado": ["Ice giant", "Géante de glace"],
 };
 
 export function tr(es: string): string {
@@ -181,3 +207,8 @@ export const FUNFACT_FR: Record<string, string> = {
   makemake: "Makémaké porte le nom du dieu rapanui de la fertilité ; c’est un objet rougeâtre de la ceinture de Kuiper.",
   eris: "Éris est plus massive que Pluton ; sa découverte a entraîné le reclassement de Pluton en planète naine.",
 };
+
+/** Translates the unit words inside values such as "11.86 años". */
+export const trUnits = (v: string) =>
+  v.replace('millones de años', current === 'en' ? 'million years' : current === 'fr' ? 'millions d’années' : 'millones de años')
+    .replace(/años/g, tr('años')).replace(/días/g, tr('días'));

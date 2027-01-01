@@ -14,7 +14,9 @@ Simulación 3D interactiva del sistema solar con 8 planetas, 5 planetas enanos, 
 - **Tabla de datos interactiva**: Gráficos de barras y tabla con diámetro, distancia, gravedad, masa, período orbital
 - **Leyes de Kepler**: Explicación pedagógica + verificación numérica T² ≈ a³ para todos los planetas
 - **Quiz de astronomía**: 15 preguntas con explicaciones educativas
-- **Totalmente en español**: Interfaz, datos y contenido educativo
+- **Tres idiomas**: español, inglés y francés
+- **Escala**: distancias logarítmicas y órbitas keplerianas; los tamaños no están a escala
+- **Datos**: recuentos de lunas a enero de 2027
 
 ## 🚀 Demo en vivo
 
