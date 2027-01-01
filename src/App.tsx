@@ -984,7 +984,7 @@ function InfoPanel({ planet, onClose }: { planet: PlanetData | null; onClose: ()
         <div className="space-y-1">
           <div className="flex justify-between text-[10px] text-indigo-400">
             <span>{planet.gravity} m/s²</span>
-            <span>Tierra: 9.81 m/s²</span>
+            <span>{tr("Tierra")}: 9.81 m/s²</span>
           </div>
           <div className="h-2 bg-indigo-900/50 rounded-full overflow-hidden">
             <div
@@ -996,7 +996,7 @@ function InfoPanel({ planet, onClose }: { planet: PlanetData | null; onClose: ()
             />
           </div>
           <p className="text-[10px] text-indigo-500">
-            Tu peso en {tr(planet.nameEs)}: {((70 * planet.gravity) / 9.81).toFixed(1)} kg (si pesas 70 kg en la Tierra)
+            {tr("Tu peso en")} {tr(planet.nameEs)}: {((70 * planet.gravity) / 9.81).toFixed(1)} kg ({tr("si pesas 70 kg en la Tierra")})
           </p>
         </div>
       </Section>
@@ -1234,36 +1234,33 @@ function KeplerPanel({ planets }: { planets: PlanetData[] }) {
       <div className="bg-indigo-900/30 rounded-lg p-3 border border-indigo-800/20">
         <h4 className="text-indigo-300 font-medium text-xs mb-2">{tr('1ª Ley: Ley de las Órbitas')}</h4>
         <p className="text-indigo-200 text-[11px] leading-relaxed">
-          Todos los planetas se mueven alrededor del Sol describiendo órbitas <strong>elípticas</strong>,
-          estando el Sol en uno de los focos de la elipse.
+          {tr("Todos los planetas se mueven alrededor del Sol en órbitas elípticas, con el Sol en uno de los focos.")}
         </p>
         <div className="mt-2 flex items-center gap-2 text-[10px] text-indigo-400">
-          <span>e = c/a (excentricidad)</span>
+          <span>e = c/a ({tr('Excentricidad').toLowerCase()})</span>
         </div>
       </div>
 
       <div className="bg-indigo-900/30 rounded-lg p-3 border border-indigo-800/20">
         <h4 className="text-indigo-300 font-medium text-xs mb-2">{tr('2ª Ley: Ley de las Áreas')}</h4>
         <p className="text-indigo-200 text-[11px] leading-relaxed">
-          El vector posición de un planeta describe áreas iguales en tiempos iguales.
-          El planeta se mueve más <strong>rápido</strong> cuando está cerca del Sol (perihelio)
-          y más <strong>lento</strong> cuando está lejos (afelio).
+          {tr("El radio vector barre áreas iguales en tiempos iguales: el planeta va más rápido en el perihelio y más lento en el afelio.")}
         </p>
         <div className="mt-2 text-[10px] text-indigo-400">
-          dA/dt = constante
+          dA/dt = {tr('constante')}
         </div>
       </div>
 
       <div className="bg-indigo-900/30 rounded-lg p-3 border border-indigo-800/20">
         <h4 className="text-indigo-300 font-medium text-xs mb-2">{tr('3ª Ley: Ley de los Períodos')}</h4>
         <p className="text-indigo-200 text-[11px] leading-relaxed">
-          El cuadrado del período orbital es proporcional al cubo del semieje mayor de la órbita.
+          {tr("El cuadrado del período orbital es proporcional al cubo del semieje mayor de la órbita.")}
         </p>
         <div className="mt-2 text-center text-indigo-300 font-mono text-sm bg-indigo-950/50 rounded p-2">
           T² = a³
         </div>
         <p className="text-[10px] text-indigo-400 mt-1">
-          (T en años, a en unidades astronómicas)
+          {tr("(T en años, a en unidades astronómicas)")}
         </p>
       </div>
 
@@ -1302,7 +1299,7 @@ function KeplerPanel({ planets }: { planets: PlanetData[] }) {
                 );
               })}
               {/* Dwarf planets */}
-              <tr><td colSpan={6} className="pt-2 text-purple-400 text-[9px]">Planetas enanos:</td></tr>
+              <tr><td colSpan={6} className="pt-2 text-purple-400 text-[9px]">{tr("Planetas enanos:")}</td></tr>
               {planets.filter(p => p.type === 'dwarf').map((p) => {
                 const T = p.orbitalPeriodDays / 365.25;
                 const a3 = Math.pow(p.semiMajorAxis, 3);
@@ -1402,7 +1399,7 @@ function QuizPanel() {
         </div>
         <h3 className="text-white text-xl font-bold mb-2">{tr('Quiz Completado')}</h3>
         <p className="text-indigo-300 text-sm mb-4">
-          Puntuación: <span className="text-white font-bold">{score}/{QUIZ_QUESTIONS.length}</span> ({percentage.toFixed(0)}%)
+          {tr("Puntuación")}: <span className="text-white font-bold">{score}/{QUIZ_QUESTIONS.length}</span> ({percentage.toFixed(0)}%)
         </p>
         <div className="h-3 bg-indigo-900/50 rounded-full overflow-hidden mb-4 max-w-48 mx-auto">
           <div
@@ -1445,7 +1442,7 @@ function QuizPanel() {
 
       <div className="flex justify-between text-[10px] text-indigo-400 mb-3">
         <span>Aciertos: {score}</span>
-        <span>Preguntas: {answered}</span>
+        <span>{tr("Preguntas")}: {answered}</span>
       </div>
 
       <div className="bg-indigo-900/30 rounded-lg p-3 mb-3 border border-indigo-800/20">

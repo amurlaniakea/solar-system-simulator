@@ -97,6 +97,16 @@ const DICT: Record<string, [string, string]> = {
   "Datos": ["Data", "Données"],
   "Sí": ["Yes", "Oui"],
   "No": ["No", "Non"],
+  "Todos los planetas se mueven alrededor del Sol en órbitas elípticas, con el Sol en uno de los focos.": ["All planets move around the Sun in elliptical orbits, with the Sun at one focus.", "Toutes les planètes tournent autour du Soleil sur des orbites elliptiques, le Soleil occupant un foyer."],
+  "El radio vector barre áreas iguales en tiempos iguales: el planeta va más rápido en el perihelio y más lento en el afelio.": ["The radius vector sweeps equal areas in equal times: the planet moves faster at perihelion and slower at aphelion.", "Le rayon vecteur balaie des aires égales en des temps égaux : la planète va plus vite au périhélie et plus lentement à l’aphélie."],
+  "El cuadrado del período orbital es proporcional al cubo del semieje mayor de la órbita.": ["The square of the orbital period is proportional to the cube of the orbit’s semi-major axis.", "Le carré de la période orbitale est proportionnel au cube du demi-grand axe de l’orbite."],
+  "(T en años, a en unidades astronómicas)": ["(T in years, a in astronomical units)", "(T en années, a en unités astronomiques)"],
+  "Planetas enanos:": ["Dwarf planets:", "Planètes naines :"],
+  "Tu peso en": ["Your weight on", "Votre poids sur"],
+  "si pesas 70 kg en la Tierra": ["if you weigh 70 kg on Earth", "si vous pesez 70 kg sur Terre"],
+  "Puntuación": ["Score", "Score"],
+  "Preguntas": ["Questions", "Questions"],
+  'constante': ['constant', 'constante'],
 };
 
 export function tr(es: string): string {
