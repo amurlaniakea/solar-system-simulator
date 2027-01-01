@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+  license-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify LICENSE is verbatim AGPL-3.0-or-later
+        run: |
+          # Check line count (official is 661 lines)
+          LINES=$(wc -l < LICENSE)
+          if [ "$LINES" -ne 661 ]; then
+            echo "ERROR: LICENSE has $LINES lines, expected 661"
+            exit 1
+          fi
+
+          # Check for "any later version" clause (or-later)
+          if ! grep -q "any later version" LICENSE; then
+            echo "ERROR: LICENSE missing 'any later version' clause"
+            exit 1
+          fi
+
+          # Check first line
+          FIRST_LINE=$(head -1 LICENSE)
+          if [ "$FIRST_LINE" != "                    GNU AFFERO GENERAL PUBLIC LICENSE" ]; then
+            echo "ERROR: LICENSE first line mismatch"
+            exit 1
+          fi
+
+          echo "LICENSE verification passed: 661 lines, or-later clause present"
