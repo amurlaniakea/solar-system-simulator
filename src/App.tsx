@@ -766,8 +766,8 @@ export default function App() {
           <div className="flex border-b border-indigo-900/30 shrink-0">
             {([
               ['info', '📋 Info'],
-              ['compare', '⚖️ Comparar'],
-              ['data', '📊 Datos'],
+              ['compare', `⚖️ ${tr('Comparar')}`],
+              ['data', `📊 ${tr('Datos')}`],
               ['kepler', '🔬 Kepler'],
               ['quiz', '🎓 Quiz'],
             ] as [TabType, string][]).map(([tab, label]) => (
@@ -867,26 +867,26 @@ function InfoPanel({ planet, onClose }: { planet: PlanetData | null; onClose: ()
     return (
       <div className="text-center py-6">
         <div className="text-4xl mb-3">🔭</div>
-        <h3 className="text-white font-medium mb-2">Explora el Sistema Solar</h3>
+        <h3 className="text-white font-medium mb-2">{tr('Explora el Sistema Solar')}</h3>
         <p className="text-indigo-400 text-sm mb-4">
-          Haz clic en cualquier planeta o planeta enano para ver sus datos científicos.
+          {tr('Haz clic en cualquier planeta o planeta enano para ver sus datos científicos.')}
         </p>
 
         <div className="text-left space-y-3">
           <div>
-            <h4 className="text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-1.5">☀️ El Sol</h4>
+            <h4 className="text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-1.5">{tr('☀️ El Sol')}</h4>
             <div className="bg-indigo-900/30 rounded-lg p-3 space-y-1">
-              <InfoLine label="Tipo" value={SUN_DATA.type} />
-              <InfoLine label="Diámetro" value={SUN_DATA.diameter} />
-              <InfoLine label="Masa" value={SUN_DATA.mass} />
-              <InfoLine label="Temperatura" value={SUN_DATA.temperature} />
-              <InfoLine label="Edad" value={SUN_DATA.age} />
-              <InfoLine label="Composición" value={SUN_DATA.composition} />
+              <InfoLine label={tr('Tipo')} value={SUN_DATA.type} />
+              <InfoLine label={tr('Diámetro')} value={SUN_DATA.diameter} />
+              <InfoLine label={tr('Masa')} value={SUN_DATA.mass} />
+              <InfoLine label={tr('Temperatura')} value={SUN_DATA.temperature} />
+              <InfoLine label={tr('Edad')} value={SUN_DATA.age} />
+              <InfoLine label={tr('Composición')} value={SUN_DATA.composition} />
             </div>
           </div>
 
           <div>
-            <h4 className="text-purple-300 text-xs font-semibold uppercase tracking-wider mb-1.5">✦ Planetas Enanos</h4>
+            <h4 className="text-purple-300 text-xs font-semibold uppercase tracking-wider mb-1.5">{tr('✦ Planetas Enanos')}</h4>
             <div className="bg-purple-900/20 rounded-lg p-2.5 text-[10px] text-purple-200 space-y-1">
               <p>• <strong>Ceres</strong> — Cinturón de asteroides (2.77 UA)</p>
               <p>• <strong>Plutón</strong> — Cinturón de Kuiper (39.5 UA)</p>
@@ -897,11 +897,11 @@ function InfoPanel({ planet, onClose }: { planet: PlanetData | null; onClose: ()
           </div>
 
           <div className="bg-indigo-900/20 rounded-lg p-2.5 text-[10px] text-indigo-300">
-            <p className="font-medium text-indigo-200 mb-1">💡 Controles de vista 3D:</p>
-            <p>• Arrastra para rotar la vista</p>
-            <p>• Shift + arrastra para mover el centro</p>
-            <p>• Scroll para zoom</p>
-            <p>• Usa los sliders para control preciso</p>
+            <p className="font-medium text-indigo-200 mb-1">{tr('💡 Controles de vista 3D:')}</p>
+            <p>{tr('• Arrastra para rotar la vista')}</p>
+            <p>{tr('• Shift + arrastra para mover el centro')}</p>
+            <p>{tr('• Scroll para zoom')}</p>
+            <p>{tr('• Usa los sliders para control preciso')}</p>
           </div>
         </div>
       </div>
@@ -951,36 +951,36 @@ function InfoPanel({ planet, onClose }: { planet: PlanetData | null; onClose: ()
       </div>
 
       {/* Physical properties */}
-      <Section title="Propiedades Físicas">
-        <InfoLine label="Diámetro" value={`${planet.diameter.toLocaleString()} km`} />
-        <InfoLine label="Masa" value={planet.mass} />
-        <InfoLine label="Masa (vs Tierra)" value={`${planet.massValue}x`} />
-        <InfoLine label="Gravedad superficial" value={`${planet.gravity} m/s²`} />
-        <InfoLine label="Densidad" value={`${planet.density} g/cm³`} />
-        <InfoLine label="Temperatura media" value={`${planet.meanTempC}°C`} />
+      <Section title={tr('Propiedades Físicas')}>
+        <InfoLine label={tr('Diámetro')} value={`${planet.diameter.toLocaleString()} km`} />
+        <InfoLine label={tr('Masa')} value={planet.mass} />
+        <InfoLine label={tr('Masa (vs Tierra)')} value={`${planet.massValue}x`} />
+        <InfoLine label={tr('Gravedad superficial')} value={`${planet.gravity} m/s²`} />
+        <InfoLine label={tr('Densidad')} value={`${planet.density} g/cm³`} />
+        <InfoLine label={tr('Temperatura media')} value={`${planet.meanTempC}°C`} />
       </Section>
 
       {/* Orbital data */}
-      <Section title="Datos Orbitales">
-        <InfoLine label="Semieje mayor" value={`${planet.semiMajorAxis} UA`} />
-        <InfoLine label="Excentricidad" value={planet.eccentricity.toString()} />
-        <InfoLine label="Período orbital" value={planet.orbitalPeriodDisplay} />
-        <InfoLine label="Período de rotación" value={`${Math.abs(planet.rotationPeriodHours).toFixed(1)} h${planet.rotationPeriodHours < 0 ? ' (retrógrado)' : ''}`} />
-        <InfoLine label="Inclinación axial" value={`${planet.axialTilt}°`} />
-        <InfoLine label="Inclinación orbital" value={`${planet.orbitalInclination}°`} />
+      <Section title={tr('Datos Orbitales')}>
+        <InfoLine label={tr('Semieje mayor')} value={`${planet.semiMajorAxis} UA`} />
+        <InfoLine label={tr('Excentricidad')} value={planet.eccentricity.toString()} />
+        <InfoLine label={tr('Período orbital')} value={planet.orbitalPeriodDisplay} />
+        <InfoLine label={tr('Período de rotación')} value={`${Math.abs(planet.rotationPeriodHours).toFixed(1)} h${planet.rotationPeriodHours < 0 ? ' (retrógrado)' : ''}`} />
+        <InfoLine label={tr('Inclinación axial')} value={`${planet.axialTilt}°`} />
+        <InfoLine label={tr('Inclinación orbital')} value={`${planet.orbitalInclination}°`} />
       </Section>
 
       {/* Environment */}
-      <Section title="Características">
-        <InfoLine label="Atmósfera" value={planet.atmosphere} />
-        <InfoLine label="Lunas" value={planet.moons.toString()} />
-        <InfoLine label="Anillos" value={planet.hasRings ? 'Sí' : 'No'} />
-        <InfoLine label="Campo magnético" value={planet.magneticField ? 'Sí' : 'No'} />
-        <InfoLine label="Descubierto" value={planet.knownSince} />
+      <Section title={tr('Características')}>
+        <InfoLine label={tr('Atmósfera')} value={planet.atmosphere} />
+        <InfoLine label={tr('Lunas')} value={planet.moons.toString()} />
+        <InfoLine label={tr('Anillos')} value={tr(planet.hasRings ? 'Sí' : 'No')} />
+        <InfoLine label={tr('Campo magnético')} value={tr(planet.magneticField ? 'Sí' : 'No')} />
+        <InfoLine label={tr('Descubierto')} value={planet.knownSince} />
       </Section>
 
       {/* Gravity comparison */}
-      <Section title="Gravedad relativa">
+      <Section title={tr('Gravedad relativa')}>
         <div className="space-y-1">
           <div className="flex justify-between text-[10px] text-indigo-400">
             <span>{planet.gravity} m/s²</span>
@@ -1011,30 +1011,30 @@ function ComparePanel({ planets, selected, onChange }: { planets: PlanetData[]; 
   if (!p1 || !p2) return null;
 
   const comparisons = [
-    { label: 'Diámetro', v1: p1.diameter, v2: p2.diameter, unit: 'km', format: (v: number) => v.toLocaleString() },
-    { label: 'Gravedad', v1: p1.gravity, v2: p2.gravity, unit: 'm/s²', format: (v: number) => v.toFixed(2) },
-    { label: 'Densidad', v1: p1.density, v2: p2.density, unit: 'g/cm³', format: (v: number) => v.toFixed(2) },
-    { label: 'Masa (vs Tierra)', v1: p1.massValue, v2: p2.massValue, unit: 'x', format: (v: number) => v.toFixed(3) },
-    { label: 'Lunas', v1: p1.moons, v2: p2.moons, unit: '', format: (v: number) => v.toString() },
-    { label: 'Temp. media', v1: p1.meanTempC, v2: p2.meanTempC, unit: '°C', format: (v: number) => v.toString() },
-    { label: 'Período orbital', v1: p1.orbitalPeriodDays, v2: p2.orbitalPeriodDays, unit: 'días', format: (v: number) => v.toLocaleString() },
+    { label: tr('Diámetro'), v1: p1.diameter, v2: p2.diameter, unit: 'km', format: (v: number) => v.toLocaleString() },
+    { label: tr('Gravedad'), v1: p1.gravity, v2: p2.gravity, unit: 'm/s²', format: (v: number) => v.toFixed(2) },
+    { label: tr('Densidad'), v1: p1.density, v2: p2.density, unit: 'g/cm³', format: (v: number) => v.toFixed(2) },
+    { label: tr('Masa (vs Tierra)'), v1: p1.massValue, v2: p2.massValue, unit: 'x', format: (v: number) => v.toFixed(3) },
+    { label: tr('Lunas'), v1: p1.moons, v2: p2.moons, unit: '', format: (v: number) => v.toString() },
+    { label: tr('Temp. media'), v1: p1.meanTempC, v2: p2.meanTempC, unit: '°C', format: (v: number) => v.toString() },
+    { label: tr('Período orbital'), v1: p1.orbitalPeriodDays, v2: p2.orbitalPeriodDays, unit: 'días', format: (v: number) => v.toLocaleString() },
   ];
 
   return (
     <div className="animate-fadeIn">
-      <h3 className="text-white font-semibold mb-3 text-sm">Comparador de Cuerpos Celestes</h3>
+      <h3 className="text-white font-semibold mb-3 text-sm">{tr('Comparador de Cuerpos Celestes')}</h3>
       <div className="flex gap-2 mb-4">
         <select
           value={selected[0]}
           onChange={(e) => onChange([e.target.value, selected[1]])}
           className="flex-1 bg-indigo-900/50 border border-indigo-700/30 rounded-lg px-2 py-1.5 text-white text-xs"
         >
-          <optgroup label="Planetas">
+          <optgroup label={tr('Planetas')}>
             {planets.filter(p => p.type !== 'dwarf').map((p) => (
               <option key={p.id} value={p.id}>{tr(p.nameEs)}</option>
             ))}
           </optgroup>
-          <optgroup label="Planetas Enanos">
+          <optgroup label={tr('Planetas Enanos')}>
             {planets.filter(p => p.type === 'dwarf').map((p) => (
               <option key={p.id} value={p.id}>✦ {tr(p.nameEs)}</option>
             ))}
@@ -1046,12 +1046,12 @@ function ComparePanel({ planets, selected, onChange }: { planets: PlanetData[]; 
           onChange={(e) => onChange([selected[0], e.target.value])}
           className="flex-1 bg-indigo-900/50 border border-indigo-700/30 rounded-lg px-2 py-1.5 text-white text-xs"
         >
-          <optgroup label="Planetas">
+          <optgroup label={tr('Planetas')}>
             {planets.filter(p => p.type !== 'dwarf').map((p) => (
               <option key={p.id} value={p.id}>{tr(p.nameEs)}</option>
             ))}
           </optgroup>
-          <optgroup label="Planetas Enanos">
+          <optgroup label={tr('Planetas Enanos')}>
             {planets.filter(p => p.type === 'dwarf').map((p) => (
               <option key={p.id} value={p.id}>✦ {tr(p.nameEs)}</option>
             ))}
@@ -1122,10 +1122,10 @@ function DataPanel({ planets }: { planets: PlanetData[] }) {
   const filteredPlanets = showDwarf ? planets : planets.filter(p => p.type !== 'dwarf');
 
   const chartData = {
-    size: { label: 'Diámetro (km)', getValue: (p: PlanetData) => p.diameter, color: '#4da6ff' },
-    distance: { label: 'Distancia al Sol (UA)', getValue: (p: PlanetData) => p.semiMajorAxis, color: '#ffaa00' },
-    gravity: { label: 'Gravedad (m/s²)', getValue: (p: PlanetData) => p.gravity, color: '#e07040' },
-    mass: { label: 'Masa (vs Tierra)', getValue: (p: PlanetData) => p.massValue, color: '#7ec8e3' },
+    size: { label: tr('Diámetro (km)'), getValue: (p: PlanetData) => p.diameter, color: '#4da6ff' },
+    distance: { label: tr('Distancia al Sol (UA)'), getValue: (p: PlanetData) => p.semiMajorAxis, color: '#ffaa00' },
+    gravity: { label: tr('Gravedad (m/s²)'), getValue: (p: PlanetData) => p.gravity, color: '#e07040' },
+    mass: { label: tr('Masa (vs Tierra)'), getValue: (p: PlanetData) => p.massValue, color: '#7ec8e3' },
   };
 
   const current = chartData[chartType];
@@ -1133,7 +1133,7 @@ function DataPanel({ planets }: { planets: PlanetData[] }) {
 
   return (
     <div className="animate-fadeIn">
-      <h3 className="text-white font-semibold mb-3 text-sm">Datos Comparativos</h3>
+      <h3 className="text-white font-semibold mb-3 text-sm">{tr('Datos Comparativos')}</h3>
 
       <div className="flex gap-1 mb-3 flex-wrap">
         {(Object.keys(chartData) as Array<keyof typeof chartData>).map((key) => (
@@ -1158,7 +1158,7 @@ function DataPanel({ planets }: { planets: PlanetData[] }) {
           onChange={(e) => setShowDwarf(e.target.checked)}
           className="rounded accent-purple-500"
         />
-        Incluir planetas enanos
+        {tr('Incluir planetas enanos')}
       </label>
 
       <div className="space-y-1.5">
@@ -1192,17 +1192,17 @@ function DataPanel({ planets }: { planets: PlanetData[] }) {
 
       {/* Data table */}
       <div className="mt-5">
-        <h4 className="text-indigo-300 text-xs font-semibold mb-2">Tabla de Datos</h4>
+        <h4 className="text-indigo-300 text-xs font-semibold mb-2">{tr('Tabla de Datos')}</h4>
         <div className="overflow-x-auto">
           <table className="w-full text-[10px]">
             <thead>
               <tr className="text-indigo-400 border-b border-indigo-900/50">
-                <th className="text-left py-1 pr-2">Cuerpo</th>
-                <th className="text-right py-1 px-1">Diám.</th>
-                <th className="text-right py-1 px-1">Dist.</th>
-                <th className="text-right py-1 px-1">P. Orbital</th>
+                <th className="text-left py-1 pr-2">{tr('Cuerpo')}</th>
+                <th className="text-right py-1 px-1">{tr('Diám.')}</th>
+                <th className="text-right py-1 px-1">{tr('Dist.')}</th>
+                <th className="text-right py-1 px-1">{tr('P. Orbital')}</th>
                 <th className="text-right py-1 px-1">e</th>
-                <th className="text-right py-1 pl-1">Lunas</th>
+                <th className="text-right py-1 pl-1">{tr('Lunas')}</th>
               </tr>
             </thead>
             <tbody>
@@ -1229,10 +1229,10 @@ function KeplerPanel({ planets }: { planets: PlanetData[] }) {
 
   return (
     <div className="animate-fadeIn space-y-4">
-      <h3 className="text-white font-semibold text-sm">Leyes de Kepler</h3>
+      <h3 className="text-white font-semibold text-sm">{tr('Leyes de Kepler')}</h3>
 
       <div className="bg-indigo-900/30 rounded-lg p-3 border border-indigo-800/20">
-        <h4 className="text-indigo-300 font-medium text-xs mb-2">1ª Ley: Ley de las Órbitas</h4>
+        <h4 className="text-indigo-300 font-medium text-xs mb-2">{tr('1ª Ley: Ley de las Órbitas')}</h4>
         <p className="text-indigo-200 text-[11px] leading-relaxed">
           Todos los planetas se mueven alrededor del Sol describiendo órbitas <strong>elípticas</strong>,
           estando el Sol en uno de los focos de la elipse.
@@ -1243,7 +1243,7 @@ function KeplerPanel({ planets }: { planets: PlanetData[] }) {
       </div>
 
       <div className="bg-indigo-900/30 rounded-lg p-3 border border-indigo-800/20">
-        <h4 className="text-indigo-300 font-medium text-xs mb-2">2ª Ley: Ley de las Áreas</h4>
+        <h4 className="text-indigo-300 font-medium text-xs mb-2">{tr('2ª Ley: Ley de las Áreas')}</h4>
         <p className="text-indigo-200 text-[11px] leading-relaxed">
           El vector posición de un planeta describe áreas iguales en tiempos iguales.
           El planeta se mueve más <strong>rápido</strong> cuando está cerca del Sol (perihelio)
@@ -1255,7 +1255,7 @@ function KeplerPanel({ planets }: { planets: PlanetData[] }) {
       </div>
 
       <div className="bg-indigo-900/30 rounded-lg p-3 border border-indigo-800/20">
-        <h4 className="text-indigo-300 font-medium text-xs mb-2">3ª Ley: Ley de los Períodos</h4>
+        <h4 className="text-indigo-300 font-medium text-xs mb-2">{tr('3ª Ley: Ley de los Períodos')}</h4>
         <p className="text-indigo-200 text-[11px] leading-relaxed">
           El cuadrado del período orbital es proporcional al cubo del semieje mayor de la órbita.
         </p>
@@ -1269,14 +1269,14 @@ function KeplerPanel({ planets }: { planets: PlanetData[] }) {
 
       {/* Verification table */}
       <div className="bg-indigo-900/30 rounded-lg p-3 border border-indigo-800/20">
-        <h4 className="text-indigo-300 font-medium text-xs mb-2">Verificación: T² ≈ a³</h4>
+        <h4 className="text-indigo-300 font-medium text-xs mb-2">{tr('Verificación: T² ≈ a³')}</h4>
         <div className="overflow-x-auto">
           <table className="w-full text-[10px]">
             <thead>
               <tr className="text-indigo-400 border-b border-indigo-800/50">
-                <th className="text-left py-1">Planeta</th>
+                <th className="text-left py-1">{tr('Planeta')}</th>
                 <th className="text-right py-1">a (UA)</th>
-                <th className="text-right py-1">T (años)</th>
+                <th className="text-right py-1">{tr('T (años)')}</th>
                 <th className="text-right py-1">a³</th>
                 <th className="text-right py-1">T²</th>
                 <th className="text-right py-1">Error</th>
@@ -1328,7 +1328,7 @@ function KeplerPanel({ planets }: { planets: PlanetData[] }) {
 
       {/* Orbital velocity */}
       <div className="bg-indigo-900/30 rounded-lg p-3 border border-indigo-800/20">
-        <h4 className="text-indigo-300 font-medium text-xs mb-2">Velocidad Orbital Media</h4>
+        <h4 className="text-indigo-300 font-medium text-xs mb-2">{tr('Velocidad Orbital Media')}</h4>
         <div className="text-center font-mono text-sm text-indigo-300 bg-indigo-950/50 rounded p-2 mb-2">
           v = √(GM☉/r) = 2πa/T
         </div>
@@ -1400,7 +1400,7 @@ function QuizPanel() {
         <div className="text-5xl mb-3">
           {percentage >= 80 ? '🏆' : percentage >= 60 ? '👏' : percentage >= 40 ? '📚' : '💪'}
         </div>
-        <h3 className="text-white text-xl font-bold mb-2">Quiz Completado</h3>
+        <h3 className="text-white text-xl font-bold mb-2">{tr('Quiz Completado')}</h3>
         <p className="text-indigo-300 text-sm mb-4">
           Puntuación: <span className="text-white font-bold">{score}/{QUIZ_QUESTIONS.length}</span> ({percentage.toFixed(0)}%)
         </p>
@@ -1423,7 +1423,7 @@ function QuizPanel() {
           onClick={resetQuiz}
           className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-all"
         >
-          Intentar de nuevo
+          {tr('Intentar de nuevo')}
         </button>
       </div>
     );
@@ -1432,7 +1432,7 @@ function QuizPanel() {
   return (
     <div className="animate-fadeIn">
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-white font-semibold text-sm">Quiz de Astronomía</h3>
+        <h3 className="text-white font-semibold text-sm">{tr('Quiz de Astronomía')}</h3>
         <span className="text-indigo-400 text-xs">{currentQ + 1}/{QUIZ_QUESTIONS.length}</span>
       </div>
 
